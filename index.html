@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182b">
+  <meta name="description" content="TANIT OS — aperçu interactif d'un environnement de bureau inspiré par la Tunisie.">
+  <title>TANIT OS — Aperçu</title>
+  <link rel="stylesheet" href="assets/css/tanit.css">
+</head>
+<body>
+  <div class="desktop">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TANIT OS — accueil" onclick="closeApps(this);return false"><span class="brand-mark">T</span>ANIT <span class="brand-os">OS</span></a>
+
+      <form class="top-search" id="app-search" role="search">
+        <label class="sr-only" for="app-search-input">Rechercher une application locale</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="app-search-input" type="search" autocomplete="off" placeholder="Rechercher une application…" aria-describedby="app-search-status">
+        <span class="search-hint">LOCAL</span>
+      </form>
+      <span id="app-search-status" class="sr-only" role="status" aria-live="polite"></span>
+
+      <div class="topright">
+        <span class="session-label"><span class="statusdot" aria-hidden="true"></span><span>Aperçu local</span></span>
+        <label class="sr-only" for="language-select">Langue de l’interface</label>
+        <select id="language-select" class="language-select">
+          <option value="fr">FR</option><option value="en">EN</option><option value="ar">عربي</option>
+        </select>
+        <time id="clock" data-no-translate>--:--</time>
+        <img class="tanit-mark" src="assets/download.png" alt="Logo TANIT">
+        <button class="top-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres" onclick="openApp('settings')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.5 7.5 0 0 1-1.4.8l-.2 1.4h-2.2l-.3-1.4a7.5 7.5 0 0 1-1.5-.1l-.8 1.2-1.9-1.1.5-1.3a7.5 7.5 0 0 1-.8-1.4l-1.4-.2v-2.2l1.4-.3a7.5 7.5 0 0 1 .1-1.5l-1.2-.8 1.1-1.9 1.3.5a7.5 7.5 0 0 1 1.4-.8l.2-1.4h2.2l.3 1.4a7.5 7.5 0 0 1 1.5.1l.8-1.2 1.9 1.1-.5 1.3a7.5 7.5 0 0 1 .8 1.4l1.4.2v2.2l-1.4.3a7.5 7.5 0 0 1-.1 1.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside id="dashboard-widgets" class="widget-panel" aria-label="Tableau de bord de démonstration" aria-hidden="true">
+      <section class="widget">
+        <div class="widget-head"><span class="widget-title"><span aria-hidden="true">◷</span> <span>Calendrier</span></span><span class="demo-tag">DÉMO</span></div>
+        <h2 id="calendar-month" class="calendar-month" data-no-translate></h2>
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendrier du mois" data-no-translate></div>
+      </section>
+      <section class="widget">
+        <div class="widget-head"><span class="widget-title"><span aria-hidden="true">▣</span> <span>Système</span></span><span class="demo-tag">SIMULATION</span></div>
+        <div class="metric"><span>CPU</span><b>18 %</b><div class="bar" aria-hidden="true"><i style="width:18%"></i></div></div>
+        <div class="metric"><span>Mémoire</span><b>42 %</b><div class="bar" aria-hidden="true"><i style="width:42%"></i></div></div>
+        <div class="metric"><span>Disque</span><b>58 %</b><div class="bar" aria-hidden="true"><i style="width:58%"></i></div></div>
+        <p class="widget-note">Valeurs fictives — aucune mesure du matériel.</p>
+      </section>
+      <section class="widget weather-widget">
+        <div class="widget-head"><span class="widget-title"><span aria-hidden="true">☁</span> <span>Météo</span></span><span class="demo-tag">DÉMO</span></div>
+        <strong>Tunis · exemple</strong><p>22° · Ciel dégagé</p>
+        <small>Informations fictives, sans données météo connectées.</small>
+      </section>
+      <section class="widget tasks-widget">
+        <div class="widget-head"><span class="widget-title"><span aria-hidden="true">✓</span> <span>Tâches locales</span></span><span class="demo-tag">EXEMPLES</span></div>
+        <div id="task-list">
+          <label class="task"><input type="checkbox" data-task="report"><span>Finaliser le rapport</span></label>
+          <label class="task"><input type="checkbox" data-task="meeting"><span>Préparer la réunion</span></label>
+          <label class="task"><input type="checkbox" data-task="call"><span>Appeler le client</span></label>
+        </div>
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Ajouter une tâche locale</label>
+          <input id="task-input" maxlength="120" autocomplete="off" placeholder="Ajouter une tâche…">
+          <button type="submit">Ajouter</button>
+        </form>
+        <p class="widget-note" id="task-status" role="status" aria-live="polite">Liste locale — enregistrée dans ce navigateur.</p>
+      </section>
+    </aside>
+
+    <div class="dockwrap">
+      <nav class="dock" aria-label="Applications du dock">
+        <button type="button" title="Accueil" aria-label="Accueil" onclick="closeApps(this)">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/></svg>
+        </button>
+        <button type="button" title="Fichiers" aria-label="Fichiers" onclick="openApp('files')">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/></svg>
+        </button>
+        <button type="button" title="Navigateur — démonstration" aria-label="Navigateur — démonstration" onclick="openApp('browser')">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M4 15h16M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg>
+        </button>
+        <button type="button" title="TANIT AI — concept" aria-label="TANIT AI — concept" onclick="openApp('ai')">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 13.8 9l6.1-2.2-3.5 5.4 5.3 3.6-6.5.1L14 22l-2-5.8-6.2 2.1 3.5-5.3-5.2-3.7 6.4-.1z"/></svg>
+        </button>
+        <button type="button" title="Paramètres" aria-label="Paramètres" onclick="openApp('settings')">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v2M12 18.8v2M3.2 12h2m13.6 0h2M5.8 5.8l1.4 1.4m9.6 9.6 1.4 1.4m0-12.4-1.4 1.4m-9.6 9.6-1.4 1.4"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2"/></svg>
+        </button>
+        <button id="widgets-toggle" type="button" title="Tableau de bord" aria-label="Afficher le calendrier, le système, la météo et les tâches" aria-controls="dashboard-widgets" aria-expanded="false" onclick="toggleWidgets()">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+        </button>
+        <button type="button" title="À propos" aria-label="À propos" onclick="openApp('about')">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>
+        </button>
+        <button id="theme-toggle" type="button" title="Mode nuit" aria-label="Mode nuit" aria-pressed="true">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.2A8 8 0 0 1 8.8 4.5 8.5 8.5 0 1 0 19.5 15.2Z"/><path d="m17 3 .5 1.5L19 5l-1.5.5L17 7l-.5-1.5L15 5l1.5-.5L17 3Z" class="icon-fill"/></svg>
+        </button>
+        <button id="power-toggle" type="button" title="Menu d’alimentation — démonstration" aria-label="Menu d’alimentation — démonstration" aria-expanded="false" aria-controls="power-menu">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M7 5.8a8 8 0 1 0 10 0"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <div id="power-menu" class="power-menu" hidden>
+      <button id="restart-demo" type="button">↻ <span>Redémarrer la maquette</span></button>
+      <button id="shutdown-demo" type="button">⏻ <span>Éteindre la maquette</span></button>
+      <p class="power-note">Ces commandes ne redémarrent ni n’éteignent l’ordinateur.</p>
+    </div>
+
+    <div id="shutdown-screen" class="shutdown-screen" hidden>
+      <div class="shutdown-card">
+        <img src="assets/download.png" alt="Logo TANIT">
+        <h2>TANIT OS</h2>
+        <p>La maquette est arrêtée. Votre ordinateur fonctionne toujours.</p>
+        <button id="wake-demo" type="button">Rallumer la maquette</button>
+      </div>
+    </div>
+
+    <section class="window" id="win-files" aria-labelledby="files-title" aria-hidden="true" role="dialog">
+      <div class="winhead"><h2 class="wintitle" id="files-title"><span aria-hidden="true">▤</span> TANIT Files</h2><button class="close" type="button" aria-label="Fermer" onclick="closeApps(this)">✕</button></div>
+      <div class="winbody">
+        <div class="fileslayout">
+          <aside class="side" aria-label="Emplacements de démonstration"><button type="button">⌂ <span>Accueil</span></button><button type="button">▣ <span>Documents</span></button><button type="button">▧ <span>Images</span></button><button type="button">↓ <span>Téléchargements</span></button><button type="button">◫ <span>Emplacements</span></button></aside>
+          <div><h3>Votre espace</h3><p class="muted">Interface de démonstration — aucune donnée personnelle n’est modifiée.</p>
+            <div class="filegrid">
+              <div class="filetile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Documents</span></div>
+              <div class="filetile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg><span>Images</span></div>
+              <div class="filetile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg><span>Téléchargements</span></div>
+              <div class="filetile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h7"/></svg><span>Disques</span></div>
+              <div class="filetile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4v5l-3 3v4a3 3 0 0 0 6 0v-4l-3-3M10 7h5a3 3 0 0 1 3 3v1"/></svg><span>USB</span></div>
+            </div>
+            <p class="muted file-note">La navigation réelle des fichiers sera ajoutée dans une étape dédiée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="win-settings" aria-labelledby="settings-title" aria-hidden="true" role="dialog">
+      <div class="winhead"><h2 class="wintitle" id="settings-title"><span aria-hidden="true">⚙</span> Paramètres</h2><button class="close" type="button" aria-label="Fermer" onclick="closeApps(this)">✕</button></div>
+      <div class="winbody">
+        <p class="eyebrow">PERSONNALISATION</p><h2>Paramètres du bureau</h2>
+        <div class="setting"><div><b>Apparence</b><p>Choisir le thème du bureau</p></div><button id="settings-theme-toggle" type="button">Basculer clair / sombre</button></div>
+        <div class="setting"><div><b>Langue de l’interface</b><p>Choisissez FR, EN ou عربي dans la barre supérieure.</p></div><button id="settings-language-focus" type="button">Choisir la langue</button></div>
+        <div class="setting"><div><b>Confidentialité</b><p>Aucune connexion à un service externe dans cette maquette.</p></div><span class="pill">Local</span></div>
+        <div class="setting"><div><b>État du projet</b><p>Configuration Debian prête à évaluer — image non construite.</p></div><span class="pill">Aperçu 0.4.5</span></div>
+      </div>
+    </section>
+
+    <section class="window" id="win-ai" aria-labelledby="ai-title" aria-hidden="true" role="dialog">
+      <div class="winhead"><h2 class="wintitle" id="ai-title"><span aria-hidden="true">✳</span> TANIT AI</h2><button class="close" type="button" aria-label="Fermer" onclick="closeApps(this)">✕</button></div>
+      <div class="winbody ai-body">
+        <div class="aihero"><span class="pill">ASSISTANT · CONCEPT</span><h2>Comment puis-je vous aider ?</h2><p class="muted">Espace de démonstration — aucun modèle d’intelligence artificielle n’est connecté.</p></div>
+        <div class="chatlog" id="chatlog" data-no-translate aria-live="polite"><div class="bubble">Bonjour ! Cette interface ne contacte aucun service d’IA. Les réponses envoyées ici sont des exemples locaux.</div></div>
+        <form class="ask" id="ask"><label class="sr-only" for="question">Écrire un message de test</label><input id="question" placeholder="Écrire un message de test…" autocomplete="off"><button type="submit">Envoyer <span aria-hidden="true">↗</span></button></form>
+      </div>
+    </section>
+
+    <section class="window" id="win-about" aria-labelledby="about-title" aria-hidden="true" role="dialog">
+      <div class="winhead"><h2 class="wintitle" id="about-title"><span aria-hidden="true">◈</span> À propos de TANIT</h2><button class="close" type="button" aria-label="Fermer" onclick="closeApps(this)">✕</button></div>
+      <div class="winbody"><p class="eyebrow">UNE IDENTITÉ NUMÉRIQUE TUNISIENNE</p><h2>TANIT OS</h2><p class="muted">Une maquette de bureau inspirée par la Tunisie et pensée pour évoluer vers une distribution Linux.</p>
+        <div class="setting"><b>Version</b><span class="pill">0.4.5 · Prototype Web</span></div>
+        <div class="setting"><b>Base système</b><span>Debian 13 + KDE · configuration non testée</span></div>
+        <div class="setting"><b>Authentification</b><span class="muted">Comptes Linux natifs · non vérifiés</span></div>
+        <div class="setting"><b>Fonctions système réelles</b><span class="muted">Non intégrées dans cette maquette</span></div>
+        <p class="honesty-note">Cette page web ne démarre pas un ordinateur, ne gère pas ses fichiers ni ses périphériques, et ne réalise pas d’installation.</p>
+      </div>
+    </section>
+
+    <section class="window" id="win-browser" aria-labelledby="browser-title" aria-hidden="true" role="dialog">
+      <div class="winhead"><h2 class="wintitle" id="browser-title"><span aria-hidden="true">◎</span> TANIT Browser</h2><button class="close" type="button" aria-label="Fermer" onclick="closeApps(this)">✕</button></div>
+      <div class="winbody"><p class="eyebrow">EXPÉRIENCE WEB · CONCEPT</p><h2 id="browser-heading">Le monde, à portée de main.</h2><p class="muted">Le navigateur intégré n’est pas connecté. Cette préversion n’ouvre aucun site Web.</p><div class="setting"><b>Navigation Web</b><span class="pill">À développer</span></div><div class="setting"><b>Favoris et téléchargements</b><span class="pill">À développer</span></div></div>
+    </section>
+  </div>
+  <script src="assets/js/desktop.js"></script>
+  <script src="assets/wallpaper-picker.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>
