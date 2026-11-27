@@ -1,0 +1,61 @@
+# TANIT OS core: maintained Debian/KDE components only.
+# Do not add a user application suite here; applications will be developed later.
+
+# Graphical session, display manager, compositor, and essential desktop controls.
+plasma-desktop
+plasma-workspace
+kwin-wayland
+kwin-x11
+xwayland
+sddm
+sddm-theme-breeze
+dolphin
+konsole
+systemsettings
+plasma-systemmonitor
+plasma-nm
+plasma-pa
+powerdevil
+plasma-firewall
+polkit-kde-agent-1
+polkitd
+
+# User/session, message bus, permissions, network, audio, storage and power.
+dbus-user-session
+network-manager
+pipewire
+pipewire-pulse
+wireplumber
+libspa-0.2-bluetooth
+bluez
+udisks2
+upower
+
+# Printing and firewall services; no additional office/media/graphics suite.
+cups
+system-config-printer
+firewalld
+
+# French/Arabic desktop localization, input methods, and fonts.
+task-french-kde-desktop
+task-arabic-kde-desktop
+locales
+fonts-noto-core
+fonts-noto-color-emoji
+ibus
+ibus-m17n
+
+# Firmware for common amd64 hardware; see docs/CAPABILITIES.md for licensing.
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+intel-microcode
+amd64-microcode
+
+# Installer entry point and security maintenance.
+debian-archive-keyring
+unattended-upgrades
+debian-installer-launcher
